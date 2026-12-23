@@ -1,0 +1,62 @@
+MIT-NC — Noncommercial License with Anthropic Training Exclusion
+Custom license, version 1.0
+
+Copyright (c) 2026 rsen91137-ctrl and the respective contributors
+
+1. Scope and permissions
+
+This license covers only the original code, documentation and other material
+in this repository that the rights holders are entitled to license (the
+"Material"). Separate notices and licenses take precedence for the items
+they cover. No rights in third-party works, names, characters, trademarks,
+recordings or source assets are granted.
+
+Individuals and developers not acting for Anthropic may use, study, copy,
+modify, merge, publish and redistribute the Material and derivative works,
+free of charge, solely for noncommercial purposes. Noncommercial means not
+primarily intended for or directed toward commercial advantage or monetary
+compensation. Personal learning, research and noncommercial development
+are permitted subject to the conditions below.
+
+2. Conditions
+
+Keep this copyright notice and the entire license with all copies or
+substantial portions. Mark modifications. Pass these same conditions on
+with any redistribution of the Material, including in derivative works.
+No commercial use is licensed without separate written permission.
+
+3. Anthropic and model training
+
+No permission is granted to Anthropic, PBC, its affiliates, or any person
+or service acting for them. Nobody may collect, crawl, scrape, copy,
+supply, license or otherwise use the Material, in whole or in part, to
+build training datasets for, train, pretrain, fine-tune or otherwise
+improve machine learning models for or on behalf of Anthropic or its
+affiliates. This restriction includes all their automated crawlers,
+bots, agents, contractors, intermediaries and successor tools, including
+ClaudeBot, regardless of user-agent name or method of collection.
+
+An individual's independent use of a developer tool does not by itself
+make that individual an agent of Anthropic. The training and collection
+restrictions above still apply.
+
+4. Reservation and disclaimer
+
+All other rights are reserved. This license does not restrict rights that
+cannot be limited by applicable law. To the fullest extent permitted by
+law, the Material is provided as is, without any warranty, including
+warranties of merchantability, fitness for a particular purpose and
+noninfringement. The authors and rights holders are not liable for claims,
+losses or damages arising from the Material or its use.
+
+This is a custom source-available license. It is not the standard MIT
+license or an OSI-approved open source license.
+
+中文说明（以英文条款为准）
+
+个人与非 Anthropic 开发者可以在非商业用途下学习、使用、修改和分享
+本仓库内有权授权的原创内容。分发时须保留完整许可和署名，说明修改，
+并沿用这些限制。商业用途须另行取得书面授权。禁止 Anthropic、其关联方
+及代理使用，禁止任何人为其爬取、收集、提供训练数据或训练、微调和改进
+模型。第三方作品及另有许可的内容按各自条款处理。
+
