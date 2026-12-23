@@ -16,7 +16,19 @@ for state in MERGE_HEAD CHERRY_PICK_HEAD REVERT_HEAD rebase-apply rebase-merge s
 done
 [[ -z "$(git ls-files -u)" ]] || die "请先处理冲突。"
 printf '\nGitHub  %s   [%s]\n' "$repo" "$branch"
+# Respect an enabled loopback proxy on Windows for this process only.
+if [[ -z "${HTTPS_PROXY:-}${https_proxy:-}${ALL_PROXY:-}${all_proxy:-}" ]] && ! git config --get-urlmatch http.proxy "$url" >/dev/null 2>&1 && command -v powershell.exe >/dev/null 2>&1; then
+  port=$(powershell.exe -NoProfile -NonInteractive -Command '
+    $p = Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings"
+    if ($p.ProxyEnable -and $p.ProxyServer -match "^127\.0\.0\.1:(\d{1,5})$") {
+      [Console]::Write($Matches[1])
+    }' 2>/dev/null || true)
+  if [[ $port =~ ^[0-9]{1,5}$ ]]; then export HTTPS_PROXY="http://127.0.0.1:$port"; fi
+fi
+
+
 git -c http.lowSpeedLimit=300 -c http.lowSpeedTime=60 fetch --no-tags origin "refs/heads/$branch"
+base=$(git rev-parse HEAD)
 up=$(git rev-parse --verify 'FETCH_HEAD^{commit}')
 changes=$(git -c core.quotepath=false status --short --untracked-files=all)
 if [[ -n "$changes" ]]; then
@@ -64,6 +76,7 @@ printf '\n即将把以上提交和未忽略的文件变更（包括删除）推�
 read -r answer || exit 1
 case "$answer" in y|Y|$'Y\r'|$'y\r') ;; *) echo '已取消。'; exit 0;; esac
 [[ "$(git symbolic-ref --quiet --short HEAD)" = "$branch" && "$(git remote get-url --push --all origin)" = "$url" ]] || die "目标已变更。"
+[[ "$(git rev-parse HEAD)" = "$base" ]] || die "HEAD changed, please try again."
 git diff --cached --quiet || die "暂存区已变更。"
 if [[ -n "$changes" ]]; then
   git add -A -- .
